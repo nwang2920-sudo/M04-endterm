@@ -16,3 +16,6 @@ Página web
 | **Tipografía secundaria** | Elegir la tipografía para los textos de párrafo y cuerpo de contenido. | **Montserrat**.<br>Tamaño de texto: 16px (1rem). |
 | **Repositorio GitHub** | Enlace URL del repositorio público en GitHub. | [https://github.com/nwang2920-sudo/M04-endterm](https://github.com/nwang2920-sudo/M04-endterm) |
 | **Despliegue Vercel** | Enlace URL público de la aplicación operativa en Vercel. | [https://m04endterm.vercel.app/](https://m04endterm.vercel.app/) |
+
+
+![Boceto de la web](./img/boceto%20web.png)
