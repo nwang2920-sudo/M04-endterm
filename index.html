@@ -1,156 +1,199 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <title>Luméa Cosmetics</title>
-    <meta name="description" content="Tienda de productos dermocosméticos">
-    <link rel="icon" type="image/png" href="logotipo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="tituloInicio">Luméa Cosmetics - Inicio</title>
+    <meta name="description" content="Tienda online de productos dermocosméticos para cada tipo de piel">
+    <link rel="icon" type="image/png" href="img/logotipo_flor.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/idioma.js" defer></script>
+    <script src="js/productos.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/catalogo.js" defer></script>
+    <script src="js/api.js" defer></script>
 </head>
 
 <body>
     <!-- CABECERA -->
-    <header>
-        <img src="logotipo.png" alt="Luméa Cosmetics" width="180">
-        <nav>
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="categorias.html">Categorías</a></li>
-                <li><a href="sobre_nosotros.html">Sobre nosotros</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-        <div>
-            <a href="productos.html">
-                <img src="buscar.png" alt="Buscar" width="25">
-            </a>
-            <a href="cuenta.html">
-                <img src="usuario.png" alt="Mi cuenta" width="25">
-            </a>
-            <a href="carrito.html">
-                <img src="carrito.png" alt="Carrito" width="25">
-            </a>
+    <header class="cabecera">
+        <div class="contenedor cabecera-contenido">
+            <a href="index.html" class="logo">
+                <img class="logo-img" src="img/logotipo.png"
+                 alt="Luméa Cosmetics"></a>
+
+            <nav class="menu" id="menu">
+                <a href="index.html" class="activo" data-i18n="menuInicio">Inicio</a>
+                <a href="sobre_nosotros.html" data-i18n="menuNosotros">Sobre nosotros</a>
+                <a href="contacto.html" data-i18n="menuContacto">Contacto</a>
+            </nav>
+
+            <div class="herramientas">
+                <button type="button" class="boton-icono" id="boton-idioma" title="Idioma">EN</button>
+                <button type="button" class="boton-icono" id="boton-oscuro" title="Modo oscuro">☾</button>
+                <a href="carrito.html" class="carrito-icono"><img src="img/carrito.png" alt="Carrito" width="96" height="96"><span id="contador">0</span></a>
+                <button type="button" class="boton-icono" id="boton-menu" title="Menú">☰</button>
+            </div>
         </div>
     </header>
 
-    <!-- SECCION ENCABEZADO-->
-    <section>
-        <h1>Cuidado dermocosmético para tu piel</h1>
-        <p>
-            Descubre nuestra selección de productos
-            para cada tipo de piel.
-        </p>
-        <a href="productos.html">Ver productos</a>
-        <img src="dibujo.png"
-             alt="Productos dermocosméticos"
-             width="400">
-    </section>
+    <main>
+        <!-- BANNER -->
+        <section class="banner">
+            <div class="contenedor banner-contenido">
+                <div class="banner-texto">
+                    <h1 data-i18n="bannerTitulo">Cuidado dermocosmético para tu piel</h1>
+                    <p data-i18n="bannerTexto">Descubre nuestra selección de productos diseñados para cada tipo de piel.</p>
+                    <a href="#catalogo" class="boton" data-i18n="bannerBoton">Ver productos</a>
+                </div>
+                <img src="img/set_grasa.png" alt="Productos de Luméa Cosmetics" width="500" height="500">
+            </div>
+        </section>
 
-    <!-- SECCIÓN DE CATEGORÍAS -->
-    <section>
-        <h2>Categorías</h2>
-        <article>
-            <img src="limpieza.png"
-                 alt="Limpieza facial"
-                 width="60">
-            <h3>
-                <a href="categorias.html">Limpieza</a>
-            </h3>
-        </article>
-        <article>
-            <img src="hidratacion.png"
-                 alt="Hidratación facial"
-                 width="60">
-            <h3>
-                <a href="categorias.html">Hidratación</a>
-            </h3>
-        </article>
-        <article>
-            <img src="proteccion_solar.png"
-                 alt="Protección solar"
-                 width="60">
-            <h3>
-                <a href="categorias.html">Protección solar</a>
-            </h3>
-        </article>
-    </section>
+        <div class="contenedor seccion tienda">
+            <!-- FILTROS -->
+            <aside class="filtros">
+                <div class="filtros-titulo">
+                    <h2 data-i18n="filtrosTitulo">Filtrar productos</h2>
+                    <button type="button" class="boton boton-borde" id="boton-filtros" data-i18n="ocultar">Ocultar</button>
+                </div>
 
-    <!-- SECCIÓN DE PRODUCTOS DESTACADOS -->
-    <section>
-        <h2>Productos destacados</h2>
-        <!-- Producto 1 -->
-        <article>
-            <img src="gel_limpiador.png"
-                 alt="Gel limpiador suave"
-                 width="150">
-            <h3>Gel limpiador suave</h3>
-            <p><strong>14,90 €</strong></p>
-            <p>Añadir al carrito</p>
-        </article>
+                <form class="form-filtros" id="form-filtros">
+                    <div class="campo">
+                        <label for="buscador" data-i18n="buscar">Buscar producto</label>
+                        <input type="search" id="buscador" placeholder="Ej: sérum" data-i18n-placeholder="buscarEjemplo">
+                    </div>
 
-        <!-- Producto 2 -->
-        <article>
-            <img src="crema_hidratante.png"
-                 alt="Crema hidratante"
-                 width="150">
-            <h3>Crema hidratante</h3>
-            <p><strong>19,90 €</strong></p>
-            <p>Añadir al carrito</p>
-        </article>
+                    <fieldset>
+                        <legend data-i18n="tipoPiel">Tipo de piel</legend>
+                        <label class="opcion"><input type="checkbox" name="piel" value="seca"> <span data-i18n="seca">Seca</span></label>
+                        <label class="opcion"><input type="checkbox" name="piel" value="grasa"> <span data-i18n="grasa">Grasa</span></label>
+                        <label class="opcion"><input type="checkbox" name="piel" value="sensible"> <span data-i18n="sensible">Sensible</span></label>
+                        <label class="opcion"><input type="checkbox" name="piel" value="normal"> <span data-i18n="normal">Normal</span></label>
+                    </fieldset>
 
-        <!-- Producto 3 -->
-        <article>
-            <img src="protector_solar.png"
-                 alt="Protector solar SPF 50"
-                 width="150">
-            <h3>Protector solar SPF 50</h3>
-            <p><strong>22,90 €</strong></p>
-            <p>Añadir al carrito</p>
-        </article>
+                    <fieldset>
+                        <legend data-i18n="tipoProducto">Tipo de producto</legend>
+                        <label class="opcion"><input type="checkbox" name="categoria" value="limpiador"> <span data-i18n="limpiador">Limpiador</span></label>
+                        <label class="opcion"><input type="checkbox" name="categoria" value="hidratante"> <span data-i18n="hidratante">Hidratante</span></label>
+                        <label class="opcion"><input type="checkbox" name="categoria" value="tratamiento"> <span data-i18n="tratamiento">Tratamiento</span></label>
+                        <label class="opcion"><input type="checkbox" name="categoria" value="solar"> <span data-i18n="solar">Protector solar</span></label>
+                        <label class="opcion"><input type="checkbox" name="categoria" value="contorno"> <span data-i18n="contorno">Contorno de ojos</span></label>
+                    </fieldset>
 
-        <!-- Producto 4 -->
-        <article>
-            <img src="crema_facial.png"
-                 alt="Crema facial"
-                 width="150">
-            <h3>Crema facial</h3>
-            <p><strong>24,90 €</strong></p>
-            <p>Añadir al carrito</p>
-        </article>
-    </section>
+                    <div class="campo">
+                        <label for="precio"><span data-i18n="precioMaximo">Precio máximo</span>: <span id="valor-precio">35</span> €</label>
+                        <input type="range" id="precio" min="15" max="35" value="35">
+                    </div>
 
+                    <button type="button" class="boton boton-borde" id="boton-limpiar" data-i18n="limpiar">Limpiar filtros</button>
+                </form>
+            </aside>
 
-    <!-- PIE DE PÁGINA -->
-    <footer>
-        <img src="logotipo.png"
-             alt="Luméa Cosmetics"
-             width="150">
-        <div>
-            <h4>Enlaces</h4>
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
+            <!-- PRODUCTOS -->
+            <section id="catalogo">
+                <h2 data-i18n="productosTitulo">Nuestros productos</h2>
+                <p id="num-resultados"></p>
+                <!-- los productos se cargan desde js/catalogo.js -->
+                <div class="lista-productos" id="lista-productos"></div>
+                <nav class="paginacion" id="paginacion"></nav>
+            </section>
+
+            <!-- RUTINA -->
+            <section class="rutina">
+                <h2 data-i18n="rutinaTitulo">Rutina facial para piel grasa</h2>
+                <div class="tabla-scroll">
+                    <table class="tabla-rutina">
+                        <thead>
+                            <tr>
+                                <th data-i18n="paso">Paso</th>
+                                <th data-i18n="manana">Mañana</th>
+                                <th data-i18n="noche">Noche</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-i18n="paso1">1. Limpieza</td>
+                                <td data-i18n="gelSalicilico">Gel limpiador ácido salicílico</td>
+                                <td data-i18n="gelSalicilico">Gel limpiador ácido salicílico</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="paso2">2. Tratamiento</td>
+                                <td data-i18n="serumNiacinamida">Sérum niacinamida + zinc</td>
+                                <td data-i18n="serumNiacinamida">Sérum niacinamida + zinc</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="paso3">3. Hidratación</td>
+                                <td data-i18n="cremaMatificante">Crema matificante oil-free</td>
+                                <td data-i18n="cremaMatificante">Crema matificante oil-free</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="paso4">4. Protección</td>
+                                <td data-i18n="protectorFluido">Protector solar fluido matificante SPF 50+</td>
+                                <td data-i18n="noNecesario">No es necesario</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </div>
-        <div>
-            <h4>Ayuda</h4>
-            <ul>
-                <li>Preguntas frecuentes</li>
-                <li>Envíos y devoluciones</li>
-            </ul>
+
+        <!-- INDICE UV (API) -->
+        <section class="seccion seccion-uv">
+            <div class="contenedor">
+                <div class="caja-uv">
+                    <h2 data-i18n="uvTitulo">¿Qué protección necesitas hoy?</h2>
+                    <p data-i18n="uvTexto">Consulta el índice UV de tu ciudad y te decimos qué protección solar usar.</p>
+                    <form class="form-uv" id="form-uv">
+                        <div class="campo">
+                            <label for="ciudad" data-i18n="ciudad">Ciudad</label>
+                            <select id="ciudad">
+                                <option value="40.42,-3.70">Madrid</option>
+                                <option value="41.39,2.17">Barcelona</option>
+                                <option value="39.47,-0.38">Valencia</option>
+                                <option value="37.39,-5.98">Sevilla</option>
+                                <option value="43.26,-2.93">Bilbao</option>
+                                <option value="28.12,-15.44">Las Palmas</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="boton" data-i18n="consultar">Consultar</button>
+                    </form>
+                    <div id="resultado-uv"></div>
+                    <p><small><span data-i18n="datosDe">Datos de</span> <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie">
+        <div class="contenedor pie-contenido">
+            <div>
+                <img class="logo-img" src="img/logotipo.png" alt="Luméa Cosmetics">
+                <p data-i18n="lema">Dermocosmética para cada tipo de piel.</p>
+            </div>
+            <div>
+                <h2 data-i18n="enlaces">Enlaces</h2>
+                <ul>
+                    <li><a href="index.html" data-i18n="menuInicio">Inicio</a></li>
+                    <li><a href="sobre_nosotros.html" data-i18n="menuNosotros">Sobre nosotros</a></li>
+                    <li><a href="contacto.html" data-i18n="menuContacto">Contacto</a></li>
+                    <li><a href="carrito.html" data-i18n="menuCarrito">Carrito</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 data-i18n="menuContacto">Contacto</h2>
+                <p>Calle de las Flores 12, Madrid</p>
+                <p>hola@lumeacosmetics.es</p>
+            </div>
         </div>
-        <div>
-            <h4>Redes sociales</h4>
-            <img src="instagram.png" alt="Instagram" width="25">
-            <img src="facebook.png" alt="Facebook" width="25">
-            <img src="youtube.png" alt="YouTube" width="25">
-        </div>
-        <p>Luméa Cosmetics - Todos los derechos reservados.</p>
+        <p class="copyright" data-i18n="copyright">© 2026 Luméa Cosmetics. Todos los derechos reservados.</p>
     </footer>
-
 </body>
 
 </html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="tituloCarrito">Luméa Cosmetics - Carrito</title>
+    <meta name="description" content="Carrito de compra de Luméa Cosmetics">
+    <link rel="icon" type="image/png" href="img/logotipo_flor.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/idioma.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/productos.js" defer></script>
+    <script src="js/carrito.js" defer></script>
+</head>
+
+<body>
+    <!-- CABECERA -->
+    <header class="cabecera">
+        <div class="contenedor cabecera-contenido">
+            <a href="index.html" class="logo"><img src="img/logo.svg" alt="Luméa Cosmetics" width="250" height="100"></a>
+
+            <nav class="menu" id="menu">
+                <a href="index.html" data-i18n="menuInicio">Inicio</a>
+                <a href="sobre_nosotros.html" data-i18n="menuNosotros">Sobre nosotros</a>
+                <a href="contacto.html" data-i18n="menuContacto">Contacto</a>
+            </nav>
+
+            <div class="herramientas">
+                <button type="button" class="boton-icono" id="boton-idioma" title="Idioma">EN</button>
+                <button type="button" class="boton-icono" id="boton-oscuro" title="Modo oscuro">☾</button>
+                <a href="carrito.html" class="carrito-icono activo"><img src="img/carrito.png" alt="Carrito" width="96" height="96"><span id="contador">0</span></a>
+                <button type="button" class="boton-icono" id="boton-menu" title="Menú">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BANNER -->
+        <section class="banner">
+            <div class="contenedor banner-texto">
+                <h1 data-i18n="carritoTitulo">Tu carrito</h1>
+                <p data-i18n="carritoTexto">Revisa tus productos antes de comprar.</p>
+            </div>
+        </section>
+
+        <div class="contenedor seccion carrito-grid">
+            <section>
+                <h2 data-i18n="productosElegidos">Productos elegidos</h2>
+                <!-- se rellena con js/carrito.js -->
+                <div id="lista-carrito"></div>
+            </section>
+
+            <aside class="resumen">
+                <h2 data-i18n="resumen">Resumen</h2>
+                <p><span data-i18n="unidades">Unidades</span>: <span id="unidades">0</span></p>
+                <p class="total">Total: <span id="total">0,00 €</span></p>
+                <button type="button" class="boton" id="boton-comprar" data-i18n="comprar">Finalizar compra</button>
+                <button type="button" class="boton boton-borde" id="boton-vaciar" data-i18n="vaciar">Vaciar carrito</button>
+                <p class="mensaje-ok" id="mensaje-compra"></p>
+            </aside>
+        </div>
+    </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie">
+        <div class="contenedor pie-contenido">
+            <div>
+                <img class="logo-img" src="img/logotipo.png" alt="Luméa Cosmetics">
+                <p data-i18n="lema">Dermocosmética para cada tipo de piel.</p>
+            </div>
+            <div>
+                <h2 data-i18n="enlaces">Enlaces</h2>
+                <ul>
+                    <li><a href="index.html" data-i18n="menuInicio">Inicio</a></li>
+                    <li><a href="sobre_nosotros.html" data-i18n="menuNosotros">Sobre nosotros</a></li>
+                    <li><a href="contacto.html" data-i18n="menuContacto">Contacto</a></li>
+                    <li><a href="carrito.html" data-i18n="menuCarrito">Carrito</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 data-i18n="menuContacto">Contacto</h2>
+                <p>Calle de las Flores 12, Madrid</p>
+                <p>hola@lumeacosmetics.es</p>
+            </div>
+        </div>
+        <p class="copyright" data-i18n="copyright">© 2026 Luméa Cosmetics. Todos los derechos reservados.</p>
+    </footer>
+</body>
+
+</html>

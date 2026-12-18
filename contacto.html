@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="tituloContacto">Luméa Cosmetics - Contacto</title>
+    <meta name="description" content="Contacta con Luméa Cosmetics">
+    <link rel="icon" type="image/png" href="img/logotipo_flor.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/idioma.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/contacto.js" defer></script>
+</head>
+
+<body>
+    <!-- CABECERA -->
+    <header class="cabecera">
+        <div class="contenedor cabecera-contenido">
+            <a href="index.html" class="logo"><img class="logo-img" src="img/logotipo.png"
+                 alt="Luméa Cosmetics"></a>
+
+            <nav class="menu" id="menu">
+                <a href="index.html" data-i18n="menuInicio">Inicio</a>
+                <a href="sobre_nosotros.html" data-i18n="menuNosotros">Sobre nosotros</a>
+                <a href="contacto.html" class="activo" data-i18n="menuContacto">Contacto</a>
+            </nav>
+
+            <div class="herramientas">
+                <button type="button" class="boton-icono" id="boton-idioma" title="Idioma">EN</button>
+                <button type="button" class="boton-icono" id="boton-oscuro" title="Modo oscuro">☾</button>
+                <a href="carrito.html" class="carrito-icono"><img src="img/carrito.png" alt="Carrito" width="96" height="96"><span id="contador">0</span></a>
+                <button type="button" class="boton-icono" id="boton-menu" title="Menú">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BANNER -->
+        <section class="banner">
+            <div class="contenedor banner-texto">
+                <h1 data-i18n="contactoTitulo">Contacto</h1>
+                <p data-i18n="contactoTexto">¿Tienes dudas sobre qué producto elegir? Escríbenos.</p>
+            </div>
+        </section>
+
+        <div class="contenedor seccion contacto-grid">
+            <!-- DATOS -->
+            <section class="datos">
+                <h2 data-i18n="datosContacto">Datos de contacto</h2>
+                <ul>
+                    <li><strong data-i18n="direccion">Dirección</strong> Calle de las Flores 12, Madrid</li>
+                    <li><strong data-i18n="telefono">Teléfono</strong> 910 000 000</li>
+                    <li><strong>Email</strong> hola@lumeacosmetics.es</li>
+                    <li><strong data-i18n="horario">Horario</strong> <span data-i18n="horarioTexto">Lunes a viernes de 9:00 a 18:00</span></li>
+                </ul>
+            </section>
+
+            <!-- FORMULARIO -->
+            <section>
+                <h2 data-i18n="formTitulo">Formulario de consulta</h2>
+                <form class="formulario" id="formulario">
+                    <div class="campo">
+                        <label for="nombre"><span data-i18n="nombre">Nombre</span> <span class="obligatorio">*</span></label>
+                        <input type="text" id="nombre" name="nombre" required minlength="3">
+                        <p class="error" id="error-nombre"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email"><span data-i18n="email">Correo electrónico</span> <span class="obligatorio">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="nombre@correo.com">
+                        <p class="error" id="error-email"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="motivo"><span data-i18n="motivo">Motivo de la consulta</span> <span class="obligatorio">*</span></label>
+                        <select id="motivo" name="motivo" required>
+                            <option value="" data-i18n="elige">Elige una opción</option>
+                            <option value="producto" data-i18n="motivoProducto">Información de un producto</option>
+                            <option value="rutina" data-i18n="motivoRutina">Ayuda con mi rutina</option>
+                            <option value="pedido" data-i18n="motivoPedido">Mi pedido</option>
+                            <option value="otro" data-i18n="motivoOtro">Otro</option>
+                        </select>
+                        <p class="error" id="error-motivo"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje"><span data-i18n="mensaje">Mensaje</span> <span class="obligatorio">*</span></label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required minlength="10"></textarea>
+                        <p class="error" id="error-mensaje"></p>
+                    </div>
+
+                    <label class="campo-check">
+                        <input type="checkbox" id="privacidad" required>
+                        <span data-i18n="privacidad">Acepto la política de privacidad</span>
+                    </label>
+
+                    <button type="submit" class="boton" id="boton-enviar" disabled data-i18n="enviar">Enviar</button>
+                    <p class="mensaje-ok" id="mensaje-ok"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie">
+        <div class="contenedor pie-contenido">
+            <div>
+                <img class="logo-img" src="img/logotipo.png" alt="Luméa Cosmetics">
+                <p data-i18n="lema">Dermocosmética para cada tipo de piel.</p>
+            </div>
+            <div>
+                <h2 data-i18n="enlaces">Enlaces</h2>
+                <ul>
+                    <li><a href="index.html" data-i18n="menuInicio">Inicio</a></li>
+                    <li><a href="sobre_nosotros.html" data-i18n="menuNosotros">Sobre nosotros</a></li>
+                    <li><a href="contacto.html" data-i18n="menuContacto">Contacto</a></li>
+                    <li><a href="carrito.html" data-i18n="menuCarrito">Carrito</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 data-i18n="menuContacto">Contacto</h2>
+                <p>Calle de las Flores 12, Madrid</p>
+                <p>hola@lumeacosmetics.es</p>
+            </div>
+        </div>
+        <p class="copyright" data-i18n="copyright">© 2026 Luméa Cosmetics. Todos los derechos reservados.</p>
+    </footer>
+</body>
+
+</html>
