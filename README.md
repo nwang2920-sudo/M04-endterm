@@ -32,10 +32,6 @@ Mapa del sitio:
 
 ![Mapa del sitio](./img/bocetos/mapa-del-sitio.png)
 
-Esquema semántico de la página de inicio:
-
-![Esquema semántico](./img/bocetos/esquema-semantico.png)
-
 Boceto móvil:
 
 ![Boceto móvil](./img/bocetos/boceto-mobile.png)
