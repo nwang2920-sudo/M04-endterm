@@ -1,0 +1,8 @@
+# Archivos que crea Windows al descargar
+*:Zone.Identifier
+*Zone.Identifier
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/

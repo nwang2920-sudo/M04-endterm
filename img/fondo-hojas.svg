@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Fondo decorativo de hojas para los banners -->
+  <g fill="none" stroke="#B5AFD6" stroke-width="1.5" opacity="0.3">
+    <path d="M20 90 C40 50 80 40 100 30 C90 60 60 85 20 90 Z"/>
+    <path d="M20 90 L100 30"/>
+    <path d="M120 180 C130 140 160 120 190 115 C180 150 150 170 120 180 Z"/>
+    <path d="M120 180 L190 115"/>
+    <circle cx="160" cy="50" r="6"/>
+    <circle cx="50" cy="160" r="4"/>
+  </g>
+</svg>
