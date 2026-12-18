@@ -30,7 +30,7 @@ Proyecto End-Term de M04 (Lenguajes de marcas). Es la web de una tienda de dermo
 
 Mapa del sitio:
 
-![Mapa del sitio](./img/bocetos/mapa-web.png)
+![Mapa del sitio](./img/bocetos/mapa-arquitectura-web.png)
 
 Boceto móvil:
 
